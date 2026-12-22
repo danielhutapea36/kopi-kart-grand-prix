@@ -276,7 +276,7 @@ export function createRenderer(canvas) {
     ctx.textBaseline = 'middle';
     // Top bar.
     ctx.fillStyle = 'rgba(20, 16, 10, 0.72)';
-    roundRect(ctx, 16, 14, 560, 52, 12);
+    roundRect(ctx, 16, 14, 600, 52, 12);
     ctx.fill();
     ctx.fillStyle = '#fff8e6';
     ctx.textAlign = 'left';
@@ -313,7 +313,7 @@ export function createRenderer(canvas) {
       ctx.fillStyle = 'rgba(255,255,255,0.55)';
       ctx.font = '17px system-ui, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('No item — SPACE to use', VIEW_W - 180, 41);
+      ctx.fillText('No item', VIEW_W - 180, 41);
     }
     // Lap progress bar.
     ctx.fillStyle = 'rgba(20, 16, 10, 0.55)';
@@ -439,7 +439,7 @@ export function createRenderer(canvas) {
     ctx.fillText('POS', x, y);
     ctx.fillText('RACER', x + 80, y);
     ctx.fillText('KART', x + 300, y);
-    ctx.fillText('TIME', x + 520, y);
+    ctx.fillText('RESULT', x + 520, y);
     y += 14;
     ctx.strokeStyle = 'rgba(255,255,255,0.35)';
     ctx.beginPath();
@@ -462,7 +462,8 @@ export function createRenderer(canvas) {
       ctx.fillStyle = '#ffd98a';
       ctx.font = '20px system-ui, sans-serif';
       ctx.fillText(kart.kart, x + 300, y);
-      ctx.fillText(formatTime(kart.finishTime), x + 520, y);
+      // A kart still racing when the player finished shows its lap, not a time it never set.
+      ctx.fillText(kart.finished ? formatTime(kart.finishTime) : `LAP ${lapOf(kart)}/${LAPS}`, x + 520, y);
       y += 38;
     });
     ctx.textAlign = 'center';

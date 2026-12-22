@@ -4,11 +4,13 @@
 
 import { TRACK_HALF, WORLD } from './config.js';
 
-/** Control points of the loop, in world pixels. The race runs through them in order. */
+/** Control points of the loop, in world pixels. The race runs through them in order.
+ *  The first point is the start line: it sits on the long top straight, so the
+ *  grid gets a proper run-up before the first corner. */
 const CONTROL = [
-  [300, 850], [480, 520], [860, 320], [1380, 280], [1820, 330],
-  [2200, 520], [2360, 860], [2200, 1220], [1880, 1460], [1380, 1500],
-  [980, 1430], [660, 1260], [430, 1080],
+  [1380, 280], [1820, 330], [2200, 520], [2360, 860], [2200, 1220],
+  [1880, 1460], [1380, 1500], [980, 1430], [660, 1260], [430, 1080],
+  [300, 850], [480, 520], [860, 320],
 ];
 
 /** Samples per Catmull-Rom segment; more samples, smoother corners. */

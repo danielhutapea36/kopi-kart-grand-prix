@@ -18,7 +18,7 @@ export const ACCEL = 620;
 export const BRAKE = 900;
 export const REVERSE_TOP = 140;
 /** Steering: radians per second at full lock, scaled down at top speed. */
-export const STEER_RATE = 2.9;
+export const STEER_RATE = 2.4;
 /** Off-tarmac top speed is this fraction of the on-tarmac one. */
 export const OFFTRACK_FACTOR = 0.45;
 /** Seconds a turbo boost lasts, and its top-speed multiplier. */

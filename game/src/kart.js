@@ -4,7 +4,7 @@
 
 import {
   ACCEL, BRAKE, KART_RADIUS, OFFTRACK_FACTOR, PLAYER_TOP_SPEED,
-  REVERSE_TOP, SPIN_SECONDS, STEER_RATE, TRACK_HALF, TURBO_MULTIPLIER,
+  REVERSE_TOP, SPIN_SECONDS, STEER_RATE, TRACK_HALF, TURBO_MULTIPLIER, WORLD,
 } from './config.js';
 import { track } from './track.js';
 
@@ -14,10 +14,10 @@ export function createKart(racer, gridSlot) {
   // starts on the tarmac facing along the track.
   const row = Math.floor(gridSlot / 2);
   const col = gridSlot % 2;
-  const back = 46 + row * 52;
+  const back = 52 + row * 68;
   const count = track.count;
   const sample = track.points[((Math.round(-back / (track.length / count)) % count) + count) % count];
-  const lateral = (col === 0 ? -1 : 1) * 26;
+  const lateral = (col === 0 ? -1 : 1) * 30;
   return {
     name: racer.name,
     kart: racer.kart,
@@ -79,6 +79,10 @@ export function stepKart(kart, drive, dt) {
   }
   kart.x += Math.cos(kart.angle) * kart.speed * dt;
   kart.y += Math.sin(kart.angle) * kart.speed * dt;
+  // The field has an edge: a kart that drives off the grass runs into the
+  // fence and stops there instead of leaving the world behind.
+  kart.x = Math.max(KART_RADIUS, Math.min(WORLD.width - KART_RADIUS, kart.x));
+  kart.y = Math.max(KART_RADIUS, Math.min(WORLD.height - KART_RADIUS, kart.y));
   if (kart.boost > 0) kart.boost -= dt;
   if (kart.shield > 0) kart.shield -= dt;
 
