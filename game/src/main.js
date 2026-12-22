@@ -29,6 +29,8 @@ const status = document.getElementById('status');
 const world = createWorld(createRandom(seed));
 const renderer = createRenderer(canvas);
 const sound = createSound();
+// Exposed for automated testing (and nothing else): the live race state.
+window.__kopikart = { world, get screen() { return world.screen; } };
 
 /** The status line screen readers announce. */
 function announce(message) {
